@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UmowaBezRyzyka.pl — Analiza umów (bezpieczna)</title>
+    <meta name="description" content="Wgraj PDF/JPG/PNG lub wklej tekst umowy. Analiza AI po stronie serwera (Netlify Functions)." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- pdf.js (client-side PDF → images) -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.js"></script>
+    <script>
+      if (window["pdfjsLib"]) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.js";
+      }
+    </script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="brand">UmowaBezRyzyka.pl</div>
+        <h1>Analiza umów przez AI (bezpiecznie)</h1>
+        <p class="lead">Wgraj <strong>PDF</strong> / <strong>zdjęcie</strong> lub wklej treść. Klucz OpenAI jest bezpieczny w funkcji serwerowej Netlify.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="grid">
+        <div class="card">
+          <h2>1) Wgraj plik lub wklej treść</h2>
+
+          <div id="drop" class="dropzone" tabindex="0">
+            <div class="dz-icon">⬆</div>
+            <div class="dz-text">
+              <strong>Przeciągnij i upuść</strong> PDF/JPG/PNG
+              <div class="muted">lub kliknij, aby wybrać plik (max 10 MB)</div>
+            </div>
+            <input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden />
+          </div>
+          <div id="fileInfo" class="file-info hidden"></div>
+
+          <div class="or">albo</div>
+
+          <textarea id="contractText" placeholder="Wklej tutaj treść umowy (PL/EN)…"></textarea>
+
+          <div class="actions">
+            <button id="analyzeBtn">Przeanalizuj umowę</button>
+            <button id="fillSampleBtn" class="secondary">Wstaw przykład</button>
+            <button id="healthBtn" class="secondary">Test funkcji</button>
+            <span id="status" class="muted"></span>
+          </div>
+        </div>
+
+        <div class="card" id="resultCard">
+          <div class="result-header">
+            <h2>2) Raport</h2>
+            <div class="btn-row">
+              <button id="copyBtn" class="secondary small">Kopiuj</button>
+              <button id="downloadBtn" class="secondary small">Pobierz .txt</button>
+              <button id="clearBtn" class="secondary small">Wyczyść</button>
+            </div>
+          </div>
+          <pre id="result" class="result"></pre>
+        </div>
+      </section>
+
+      <section class="card smallprint">
+        <p>To narzędzie ma charakter informacyjny i <strong>nie stanowi porady prawnej</strong>. Dane przetwarzane są wyłącznie na potrzeby tej analizy.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© <span id="year"></span> UmowaBezRyzyka.pl</p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
